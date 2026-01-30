@@ -3,6 +3,8 @@
 ## Overview
 ChoiGPT is a Discord bot designed for fun within Discord servers. The bot utilizes the Discord.js library to interact with the Discord API and fetches jokes from [JokeAPI](https://v2.jokeapi.dev/).
 
+Uses Node.js for runtime.
+
 ## Features
 - Responds to the `.ping` command with a "Pong!" message.
 - Provides random jokes with the `.joke` command.
