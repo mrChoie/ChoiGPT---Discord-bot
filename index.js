@@ -11,11 +11,7 @@ intents: [
 
 // const blacklistFlags = new Set(["nsfw", "religious", "political", "racist", "sexist", "explicit"]);
 
-client.once('ready', () => {
-console.log(`Logged in as ${client.user.tag}`);
-});
-
-client.on('messageCreate', message => {
+client.on('messageCreate', async message => {
     if (message.author.bot) return;
 
     if (message.content === '.ping') {
@@ -65,6 +61,19 @@ client.on('messageCreate', message => {
     if (message.content === '.daily') {
         message.reply(`Daily affirmation for ${message.author}: You are so handsome! 💖💗🥰💞`);
     }
+
+    if (message.author.bot) return;
+    
+    if (!message.reference) return; // not a reply
+
+    const repliedMessage = await message.channel.messages.fetch(
+        message.reference.messageId
+    );
+
+    if (repliedMessage.author.id !== client.user.id) return;
+
+    // ✅ User replied to your bot
+    message.reply("That's what she said!");
 });
 
 function sendMessage(channel, content) {
